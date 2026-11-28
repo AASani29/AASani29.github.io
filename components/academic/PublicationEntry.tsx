@@ -4,12 +4,17 @@ import { selfNames, type Publication } from "@/lib/content";
 export function AuthorList({ authors }: { authors: string[] }) {
   return (
     <>
-      {authors.map((a, i) => (
-        <Fragment key={a}>
-          {i > 0 && ", "}
-          {selfNames.includes(a) ? <strong>{a}</strong> : a}
-        </Fragment>
-      ))}
+      {authors.map((a, i) => {
+        const equal = a.endsWith("†");
+        const name = equal ? a.slice(0, -1) : a;
+        return (
+          <Fragment key={i}>
+            {i > 0 && ", "}
+            {selfNames.includes(name) ? <strong>{name}</strong> : name}
+            {equal && <sup title="Equal contribution">†</sup>}
+          </Fragment>
+        );
+      })}
     </>
   );
 }

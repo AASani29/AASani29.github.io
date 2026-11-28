@@ -5,7 +5,9 @@ import { author, publications } from "@/lib/content";
 export const metadata: Metadata = { title: "Publications" };
 
 export default function Publications() {
-  const years = Array.from(new Set(publications.map((p) => p.year)));
+  const years = Array.from(new Set(publications.map((p) => p.year))).sort(
+    (a, b) => Number(b) - Number(a)
+  );
 
   return (
     <article>
@@ -17,6 +19,7 @@ export default function Publications() {
         </a>
         .
       </p>
+      <p className="footnote">† Equal contribution (co-first authors).</p>
 
       {years.map((year) => (
         <section key={year}>

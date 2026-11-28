@@ -167,6 +167,24 @@ img {
   border-radius: 0 3px 3px 0;
 }
 
+.text-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--link);
+  cursor: pointer;
+}
+.text-button:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.footnote {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* ---------- Sidebar ---------- */
 .sidebar {
   position: sticky;
@@ -290,6 +308,65 @@ img {
 /* ---------- CV ---------- */
 .cv__pubs li {
   margin-bottom: 0.6rem;
+}
+
+.print-only {
+  display: none;
+}
+.cv__header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+.cv__header h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.3rem;
+}
+.cv__header p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* ---------- Print (used to generate the CV PDF) ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  .masthead,
+  .sidebar,
+  .site-footer,
+  .skip-link,
+  .screen-only {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  body {
+    color: #222;
+  }
+  .page-wrap {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+  .page {
+    max-width: none;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .page h2 {
+    font-size: 12pt;
+    margin: 1rem 0 0.5rem;
+    break-after: avoid;
+  }
+  .page li {
+    margin-bottom: 0.2rem;
+    break-inside: avoid;
+  }
+  a {
+    color: #1a4f8b;
+  }
 }
 
 /* ---------- Footer ---------- */

@@ -4,8 +4,7 @@ import Masthead from "@/components/academic/Masthead";
 import Sidebar from "@/components/academic/Sidebar";
 import { author } from "@/lib/content";
 
-// TODO: set this to your deployed domain so social share cards resolve correctly.
-const SITE_URL = "https://ahmedalfeysani.com";
+const SITE_URL = "https://aasani29.github.io";
 
 const description =
   "Academic homepage of Ahmed Alfey Sani, Software Engineer (B.Sc. SWE, Islamic University of Technology, 2026) researching LLM hallucination and NLP for low-resource languages. Seeking Master's and PhD opportunities.";

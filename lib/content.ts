@@ -18,15 +18,38 @@ export const author = {
   },
 };
 
-// Name variants that get bolded in author lists.
-export const selfNames = ["Ahmed Alfey Sani", "Alfey Sani", "A. A. Sani"];
+// Name variants that get bolded in author lists. A trailing "†" marks
+// equal contribution and is rendered as a superscript.
+export const selfNames = ["A. A. Sani"];
 
 export const researchInterests = [
-  "Hallucination detection and evaluation in large language models",
-  "NLP for low-resource languages, with a focus on Bengali",
-  "Parameter-efficient fine-tuning (QLoRA) for imbalanced classification",
-  "LLM evaluation in high-stakes domains such as medicine",
-  "Retrieval-augmented generation",
+  {
+    area: "Low-resource and code-mixed NLP",
+    detail: "Bengali benchmarks, Bangla–English code-mixed text, and data scarcity.",
+  },
+  {
+    area: "Hallucination detection and LLM evaluation",
+    detail:
+      "benchmark design, calibrated metrics, LLM-as-a-judge, and domain evaluation (medical QA).",
+  },
+  {
+    area: "Mental health NLP",
+    detail:
+      "psychological defense mechanism classification and applied mental health platforms.",
+  },
+  {
+    area: "Efficient adaptation of LLMs and synthetic data generation",
+    detail:
+      "QLoRA fine-tuning, class imbalance, and LLM-based synthetic data augmentation.",
+  },
+  {
+    area: "Retrieval-augmented generation",
+    detail: "hybrid retrieval, ablation-based evaluation, and production RAG systems.",
+  },
+  {
+    area: "Applied vision and multimodal systems",
+    detail: "object detection for retail, gesture recognition, and OCR.",
+  },
 ];
 
 export type Publication = {
@@ -42,84 +65,101 @@ export type Publication = {
 export const publications: Publication[] = [
   {
     title:
+      "BenHalluEval: A Multi-Task Hallucination Evaluation Framework for Large Language Models on Bengali",
+    authors: [
+      "S. E. S. Adib†",
+      "A. A. Sani†",
+      "E. A. Esham",
+      "A. Abrar",
+      "I. Tashdeed",
+      "M. T. A. Chowdhury",
+    ],
+    venue: "AACL-IJCNLP 2026",
+    year: "2026",
+    note: "Accepted · Undergraduate thesis",
+    abstract:
+      "The first dedicated Bengali hallucination benchmark: four tasks, 12,000 hallucinated candidates, and twelve hallucination types, annotated by three native speakers (Fleiss' κ = 0.911–0.926). Introduces BenHalluScore, a dual-track calibration metric that jointly penalises false positives and missed hallucinations.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2605.31483" },
+      { label: "PDF", href: "https://arxiv.org/pdf/2605.31483" },
+    ],
+  },
+  {
+    title:
       "One Framework to Diagnose Them All: A Stratified Benchmark for Bengali LLM Hallucination",
     authors: [
       "A. S. Sushmit",
       "S. E. S. Adib",
+      "…",
       "A. A. Sani",
+      "…",
       "A. Abrar",
-      "M. M. O. Rashid",
-      "et al. (19 authors)",
+      "…",
+      "M. M. O. Rashid (19 authors)",
     ],
     venue: "Findings of the Association for Computational Linguistics: EACL 2027",
     year: "2027",
     note: "Accepted",
     abstract:
-      "Alikbachan, a Bengali hallucination benchmark stratified by cultural distance, task type, and a 32-mode taxonomy. Evaluated across two phases: 2,516 test items and 5,000 gold-labeled items. Developed in conjunction with an open international competition that drew 222 teams and 3,566 submissions.",
-  },
-  {
-    title:
-      "BenHalluEval: A Multi-Task Hallucination Evaluation Framework for Large Language Models on Bengali",
-    authors: [
-      "Shefayat E Shams Adib",
-      "Ahmed Alfey Sani",
-      "Ekramul Alam Esham",
-      "Ajwad Abrar",
-      "Ishmam Tashdeed",
-      "Md Taukir Azam Chowdhury",
+      "Alikbachan, a Bengali hallucination benchmark stratified by cultural distance, task type, and a 32-mode taxonomy, evaluated in two phases: 2,516 test items and 5,000 gold-labeled items. An accompanying open competition drew 222 teams and 3,566 submissions.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2611.26336" },
+      { label: "PDF", href: "https://arxiv.org/pdf/2611.26336" },
     ],
-    venue: "AACL-IJCNLP 2026",
-    year: "2026",
-    note: "Accepted",
-    abstract:
-      "The first dedicated hallucination benchmark for Bengali: 12,000 hallucinated candidates across twelve task-specific hallucination types, spanning generative QA, code-mixed QA, summarisation and reasoning. Introduces BenHalluScore, a dual-track calibration metric that jointly penalises false positives and missed hallucinations across seven evaluated LLMs.",
-    links: [{ label: "arXiv", href: "https://arxiv.org/abs/2605.31483" }],
   },
   {
     title:
-      "LinguIUTics at PsyDefDetect: Imbalance-Aware Fine-tuning of Qwen3-8B",
-    authors: ["Alfey Sani"],
-    venue: "BioNLP Workshop @ ACL 2026",
+      "LinguIUTics at PsyDefDetect: Iterative Imbalance-Aware Fine-tuning of Qwen3-8B for Psychological Defense Mechanism Classification",
+    authors: ["S. Adib†", "A. A. Sani†", "M. H. Alif", "A. Abrar"],
+    venue: "Proceedings of the BioNLP 2026 Shared Tasks, pp. 123–131",
     year: "2026",
-    note: "3rd place, all-class leaderboard",
+    note: "3rd place (all-class)",
     abstract:
-      "Imbalance-aware QLoRA fine-tuning of Qwen3-8B for the PsyDefDetect shared task on psychological defense-mechanism classification, improving detection of underrepresented categories (+7.7 Macro-F1 over baseline).",
+      "QLoRA fine-tuning of Qwen3-8B with grouped stratified cross-validation, minority-class augmentation, and logit-bias tuning. Macro-F1 of 0.3917, +7.7 points over the baseline; 3rd place on the all-class leaderboard and 4th of 21 teams on the positive-class leaderboard.",
     links: [
       { label: "ACL Anthology", href: "https://aclanthology.org/2026.bionlp-2.18/" },
     ],
   },
   {
-    title: "Combating Data Scarcity in Bangla Fake News Detection Using LLMs",
-    authors: [
-      "Alfey Sani",
-      "Shefayat E Shams Adib",
-      "Kazi Akib Zaoad",
-      "Md Abdul Muqtadir",
-      "Ajwad Abrar",
-    ],
-    venue: "ICSCA 2026",
+    title:
+      "Addressing Data Scarcity in Bangla Fake News Detection: An LLM-Based Dataset Augmentation Approach",
+    authors: ["A. A. Sani", "K. A. Zaoad", "S. E. S. Adib", "M. A. Muqtadir", "A. Abrar"],
+    venue: "ICSCA 2026 (ACM), pp. 174–182",
     year: "2026",
-    note: "Accepted",
     abstract:
-      "LLM-based dataset augmentation for low-resource languages: zero-shot prompting and random subsampling with Gemma-3 significantly improve minority-class detection in Bangla fake-news classification.",
+      "Gemma-3-27B-IT generates synthetic Bangla news that is filtered for semantic quality, raising fake-news F1 from 0.85 to 0.88. We release 4,545 synthetic samples and our code.",
+    links: [{ label: "ACM DL", href: "https://dl.acm.org/doi/10.1145/3801619.3801644" }],
   },
   {
     title:
       "Assessing Large Language Models for Medical QA: Zero-Shot and LLM-as-a-Judge Evaluation",
-    authors: ["Alfey Sani", "Shefayat E Shams Adib", "Ekramul Esham", "Ajwad Abrar"],
-    venue: "ICCIT 2025",
+    authors: ["S. E. S. Adib", "A. A. Sani", "E. A. Esham", "A. Abrar", "T. M. Chowdhury"],
+    venue: "ICCIT 2025 (IEEE), pp. 3081–3086",
     year: "2025",
-    note: "Accepted",
     abstract:
-      "Evaluation of modern LLMs on real-world medical queries across accuracy, safety, clarity, and clinical usefulness, using zero-shot and LLM-as-a-Judge methodologies.",
+      "A zero-shot comparison of five LLMs on 38,000 iCliniq medical QA pairs, scored with BLEU, ROUGE, and LLM-as-a-judge evaluation.",
+    links: [{ label: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11491589" }],
   },
 ];
 
-export const education = [
+export type Education = {
+  degree: string;
+  school: string;
+  period: string;
+  detail?: string;
+  thesis?: string;
+  supervisor?: string;
+};
+
+export const education: Education[] = [
   {
     degree: "B.Sc. in Software Engineering",
-    school: "Islamic University of Technology (IUT), Gazipur, Bangladesh",
-    period: "2022 – 2026",
+    school: "Islamic University of Technology (IUT), Dhaka, Bangladesh",
+    period: "Aug 2022 – Oct 2026",
+    detail: "CGPA 3.65 / 4.00",
+    thesis:
+      "BenHalluEval: a Bengali hallucination benchmark for LLMs (accepted at AACL-IJCNLP 2026)",
+    supervisor: "Tareque Mohmud Chowdhury, Assistant Professor, Dept. of CSE, IUT",
   },
   {
     degree: "Higher Secondary Certificate (HSC)",
@@ -137,26 +177,15 @@ export const education = [
 
 export const experience = [
   {
-    role: "AI Engineer (Part-time)",
+    role: "AI Engineer (Part-time), Feb – Aug 2026; Junior Software Engineer (Intern), Oct 2025 – Feb 2026",
     org: "Intelligent Machines Limited",
     href: "https://intelmachines.ai/",
-    period: "Feb 2026 – Aug 2026",
+    period: "Oct 2025 – Aug 2026",
     location: "Dhaka, Bangladesh",
     points: [
-      "Image-based share-of-shelf solution for bKash and Olympic.",
-      "RetailOS: an in-house retail platform with field-force management and analytics.",
-      "URewards (Unilever Bangladesh): shopper-digitization and field-force performance platform; role-based access, bulk-upload data pipelines, real-time KPI dashboards; TypeScript/TypeORM services with Redis + BullMQ queues.",
-      "CholoJai: RAG-based travel-assistance platform; contributed from system architecture to frontend.",
-    ],
-  },
-  {
-    role: "Junior Software Engineer (Intern)",
-    org: "Intelligent Machines Limited",
-    href: "https://intelmachines.ai/",
-    period: "Oct 2025 – Feb 2026",
-    location: "Dhaka, Bangladesh",
-    points: [
-      "Full-stack development across products serviced to multinationals including Unilever and bKash.",
+      "Built a RAG chatbot backend for a travel platform (FastAPI, LangGraph, Qdrant, Supabase), now in production use by the client.",
+      "Worked on a share-of-shelf computer vision system (YOLO, PyTorch, OpenCV) for bKash and Olympic: trained and evaluated detection models, improved the annotation pipeline, and deployed on AWS.",
+      "Built backend and frontend modules for URewards (Unilever Bangladesh), a field-force platform with 600+ users (Node.js, TypeScript, PostgreSQL, Next.js).",
     ],
   },
   {
@@ -173,30 +202,27 @@ export const experience = [
 
 export const service = [
   {
-    role: "Head of Creative Strategy",
+    role: "Head of Creative Strategies",
     org: "IUT Computer Society",
     href: "https://iutcs.iutoic-dhaka.edu/",
-    period: "Jan 2026 – Sep 2026",
+    period: "2024 – Sep 2026",
     detail:
-      "Led creative direction for the society's content, publications, and social media.",
+      "Led the creative team for the IUT 12th ICT Fest 2026 and for society events over two years.",
   },
 ];
 
+// Order matters: the About page shows the first three and hides the rest
+// behind a "Show more" button.
 export const honors = [
   {
     year: "2026",
-    title: "3rd place (all-class) and 4th of 21 teams",
+    title: "3rd place (all-class leaderboard), 4th of 21 teams (positive-class)",
     event: "PsyDefDetect Shared Task, BioNLP @ ACL 2026",
   },
   {
     year: "2026",
-    title: "Top 20 finalist, 4th place (Health category)",
+    title: "Top 20 finalist and 4th place (Health)",
     event: "MillionX National AI Build-A-Thon 2026",
-  },
-  {
-    year: "2025",
-    title: "Top 24 finalist out of 200+ teams",
-    event: "KUET BitFest Hackathon 2025",
   },
   {
     year: "2024",
@@ -204,17 +230,42 @@ export const honors = [
     event: "Technocrats V.2 Hackathon (IIEC)",
   },
   {
+    year: "2025",
+    title: "Top 24 finalist among 200+ teams",
+    event: "KUET BitFest Hackathon 2025",
+  },
+  {
     year: "2024",
-    title: "Finalist, Code Catalyst refactoring contest",
+    title: "Finalist, Code Catalyst Refactoring Contest",
     event: "IUT 11th ICT Fest",
   },
 ];
 
+export const certifications = [
+  {
+    title: "Machine Learning Specialization",
+    issuer: "DeepLearning.AI (Coursera)",
+    year: "2025",
+    href: "https://coursera.org/share/900f2be238ab9a35c6d130f49016f29b",
+  },
+];
+
 export const skills = [
-  { group: "Languages", items: "Python, Java, C++, C, C#, JavaScript, TypeScript, Solidity" },
-  { group: "ML / NLP", items: "PyTorch, TensorFlow, Hugging Face, LLM fine-tuning (QLoRA), RAG, FAISS" },
-  { group: "Systems", items: "Spring Boot, Node.js, FastAPI, .NET, React, Next.js, React Native" },
-  { group: "Data & Infra", items: "PostgreSQL, MongoDB, Redis, Neo4j, Docker, Kubernetes, AWS, Azure, GitHub Actions" },
+  {
+    group: "NLP and LLMs",
+    items:
+      "Qwen3, Gemma, Llama; QLoRA fine-tuning; prompting; LLM-as-a-judge evaluation; synthetic data augmentation; RAG (LangChain, LangGraph, FAISS, Qdrant)",
+  },
+  {
+    group: "ML and evaluation",
+    items:
+      "PyTorch, TensorFlow, scikit-learn; cross-validation; class-imbalance handling; F1, BLEU, ROUGE, Fleiss' κ",
+  },
+  {
+    group: "Programming",
+    items:
+      "Python, Pandas, NumPy, SQL, Java, C++, TypeScript, FastAPI, Node.js, Docker, Git, Linux, AWS",
+  },
 ];
 
 export type Project = {
@@ -233,7 +284,7 @@ export const projects: Project[] = [
     title: "Financial RAG Pipeline",
     year: "2024",
     summary:
-      "Three-stage question-answering system over financial filings (10-K, 10-Q) using hybrid retrieval: BM25 sparse matching combined with SentenceTransformer dense search and FAISS re-ranking, evaluated through ablation studies.",
+      "Three-stage question answering over financial filings (10-K, 10-Q), progressing from dense to hybrid retrieval with query optimization: BM25 sparse matching combined with SentenceTransformer dense search and FAISS re-ranking. Each stage was compared in an ablation study.",
     tech: "Python, Sentence Transformers, FAISS, BM25, LangChain, Streamlit",
     image: "/images/rag.png",
     github: "https://github.com/AASani29/RAG-PipeLine-for-Financial-Data-",
@@ -243,11 +294,21 @@ export const projects: Project[] = [
     title: "NutriAI",
     year: "2026",
     summary:
-      "Localized nutrition platform for Bangladesh combining market price fluctuations, weather-adjusted food spoilage models, the USDA FoodData API, OCR receipt scanning, and a Gemini-based assistant.",
+      "Budget-aware diet recommendations for Bangladesh combining market price fluctuations, weather-adjusted food spoilage alerts, the USDA FoodData API, OCR receipt scanning, and LLM APIs. Built as a team.",
     tech: "React, TypeScript, Node.js, PostgreSQL, Prisma, Gemini, BullMQ, Redis",
     image: "/images/nutriai.jpg",
     github: "https://github.com/AASani29/NutriAI",
     note: "Top 20 finalist, 4th place (Health), MillionX AI Build-A-Thon 2026",
+  },
+  {
+    title: "SoulAce: Mental Health Platform",
+    year: "2024",
+    summary:
+      "Mental health platform with authentication, personalized profiles, progress tracking, community features, and AI-powered recommendations through third-party APIs; React and Redux frontend on a Node.js/Express/MongoDB backend, deployed on Render.",
+    tech: "React, Redux, Node.js, Express, MongoDB",
+    image: "/images/Soulace.png",
+    github: "https://github.com/AASani29/Soulace",
+    live: "https://soulace.onrender.com/",
   },
   {
     title: "SignAll",
@@ -267,16 +328,6 @@ export const projects: Project[] = [
     image: "/images/blingo.png",
     github: "https://github.com/AASani29/Blingo",
     live: "https://blingo.onrender.com/",
-  },
-  {
-    title: "SoulAce",
-    year: "2024",
-    summary:
-      "Mental-health platform providing questionnaire-based assessments, sentiment analysis, and LLM-generated coping recommendations.",
-    tech: "React, Node.js, Express, MongoDB, Redux",
-    image: "/images/Soulace.png",
-    github: "https://github.com/AASani29/Soulace",
-    live: "https://soulace.onrender.com/",
   },
   {
     title: "TicketDaata",
