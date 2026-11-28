@@ -6,9 +6,9 @@ export const asset = (path: string) => `${BASE_PATH}${path}`;
 export const author = {
   name: "Ahmed Alfey Sani",
   avatar: "/images/sani.png",
-  bio: "Software Engineering undergraduate at IUT. Researching LLM hallucination and NLP for low-resource languages.",
+  bio: "Software Engineer researching LLM hallucination and NLP for low-resource languages. Seeking Master's and PhD opportunities.",
   location: "Dhaka, Bangladesh",
-  employer: "Islamic University of Technology",
+  employer: "B.Sc. SWE, IUT (2026)",
   email: "ahmedalfey@iut-dhaka.edu",
   links: {
     scholar: "https://scholar.google.com/citations?user=Qtlp6LYAAAAJ&hl=en",
@@ -119,7 +119,7 @@ export const education = [
   {
     degree: "B.Sc. in Software Engineering",
     school: "Islamic University of Technology (IUT), Gazipur, Bangladesh",
-    period: "2022 – 2026 (expected)",
+    period: "2022 – 2026",
   },
   {
     degree: "Higher Secondary Certificate (HSC)",
@@ -140,7 +140,7 @@ export const experience = [
     role: "AI Engineer (Part-time)",
     org: "Intelligent Machines Limited",
     href: "https://intelmachines.ai/",
-    period: "Feb 2026 – Present",
+    period: "Feb 2026 – Aug 2026",
     location: "Dhaka, Bangladesh",
     points: [
       "Image-based share-of-shelf solution for bKash and Olympic.",
@@ -176,9 +176,9 @@ export const service = [
     role: "Head of Creative Strategy",
     org: "IUT Computer Society",
     href: "https://iutcs.iutoic-dhaka.edu/",
-    period: "Jan 2026 – Present",
+    period: "Jan 2026 – Sep 2026",
     detail:
-      "Leading creative direction for the society's content, publications, and social media.",
+      "Led creative direction for the society's content, publications, and social media.",
   },
 ];
 

@@ -1,21 +1,32 @@
 import Link from "next/link";
 import PublicationEntry from "@/components/academic/PublicationEntry";
-import { education, honors, publications, researchInterests } from "@/lib/content";
+import {
+  author,
+  education,
+  honors,
+  publications,
+  researchInterests,
+} from "@/lib/content";
 
 export default function About() {
   return (
     <article>
       <h1 className="page__title">About me</h1>
 
+      <p className="notice">
+        I am actively looking for <strong>Master&apos;s and PhD opportunities</strong>{" "}
+        in NLP and trustworthy LLMs. Please feel free to{" "}
+        <a href={`mailto:${author.email}`}>reach out by email</a>.
+      </p>
       <p>
-        I am a final-year undergraduate in Software Engineering at the{" "}
+        I am a Software Engineer with a B.Sc. in Software Engineering from the{" "}
         <a href="https://www.iutoic-dhaka.edu/" target="_blank" rel="noopener noreferrer">
           Islamic University of Technology (IUT)
         </a>
-        , Bangladesh, expected to graduate in 2026. My research focuses on the
-        reliability of large language models, in particular how to detect, measure,
-        and categorize hallucinations, and on building evaluation resources for
-        low-resource languages such as Bengali.
+        , Bangladesh (2026). My research focuses on the reliability of large
+        language models, in particular how to detect, measure, and categorize
+        hallucinations, and on building evaluation resources for low-resource
+        languages such as Bengali.
       </p>
       <p>
         I have co-authored five accepted papers at venues including{" "}
@@ -27,9 +38,9 @@ export default function About() {
         all-class leaderboard.
       </p>
       <p>
-        Alongside research, I work part-time as an AI Engineer at Intelligent
-        Machines Limited, where I build production AI and software systems used by
-        clients such as Unilever, bKash, and Olympic.
+        Alongside research, I worked as an AI Engineer at Intelligent Machines
+        Limited (Oct 2025 – Aug 2026), building production AI and software systems
+        used by clients such as Unilever, bKash, and Olympic.
       </p>
 
       <h2>Research Interests</h2>

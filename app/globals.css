@@ -160,6 +160,13 @@ img {
   margin-top: 0.3rem;
 }
 
+.notice {
+  background: #eef6f8;
+  border-left: 4px solid var(--link);
+  padding: 0.75rem 1rem;
+  border-radius: 0 3px 3px 0;
+}
+
 /* ---------- Sidebar ---------- */
 .sidebar {
   position: sticky;
