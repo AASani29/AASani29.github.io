@@ -1,76 +1,69 @@
-import './globals.css'
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
-
-const inter = Inter({ subsets: ['latin'], display: 'swap' })
+import "./globals.css";
+import type { Metadata } from "next";
+import Masthead from "@/components/academic/Masthead";
+import Sidebar from "@/components/academic/Sidebar";
+import { author } from "@/lib/content";
 
 // TODO: set this to your deployed domain so social share cards resolve correctly.
-const SITE_URL = 'https://ahmedalfeysani.com'
+const SITE_URL = "https://ahmedalfeysani.com";
+
+const description =
+  "Academic homepage of Ahmed Alfey Sani, Software Engineering undergraduate at the Islamic University of Technology, researching LLM hallucination and NLP for low-resource languages.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Ahmed Alfey Sani — Full-Stack Developer & AI Engineer',
-  description:
-    'Ahmed Alfey Sani is a Full-Stack Developer and AI Engineer building production software for Unilever, bKash and Olympic at Intelligent Machines. Software Engineering @ IUT, graduating 2026.',
+  title: { default: author.name, template: `%s | ${author.name}` },
+  description,
   keywords: [
-    'Ahmed Alfey Sani',
-    'Full-Stack Developer',
-    'AI Engineer',
-    'Software Engineer',
-    'React',
-    'Next.js',
-    'Node.js',
-    'Spring Boot',
-    'Machine Learning',
-    'Portfolio',
-    'Bangladesh',
+    "Ahmed Alfey Sani",
+    "NLP",
+    "Large Language Models",
+    "Hallucination",
+    "Bengali NLP",
+    "Islamic University of Technology",
   ],
-  authors: [{ name: 'Ahmed Alfey Sani' }],
-  creator: 'Ahmed Alfey Sani',
-  alternates: {
-    canonical: '/',
-  },
+  authors: [{ name: author.name }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: 'Ahmed Alfey Sani — Full-Stack Developer & AI Engineer',
-    description:
-      'Portfolio of Ahmed Alfey Sani — full-stack and AI engineering work, research, and projects.',
+    title: author.name,
+    description,
     url: SITE_URL,
-    siteName: 'Ahmed Alfey Sani',
-    type: 'website',
+    siteName: author.name,
+    type: "profile",
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ahmed Alfey Sani — Full-Stack Developer & AI Engineer',
-    description:
-      'Portfolio of Ahmed Alfey Sani — full-stack and AI engineering work, research, and projects.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  themeColor: '#f8fafc',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-  },
-}
+  robots: { index: true, follow: true },
+  themeColor: "#ffffff",
+  viewport: { width: "device-width", initialScale: 1 },
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <a
-          href="#home"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[10001] focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-white"
-        >
+      <body>
+        <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {children}
+        <Masthead />
+        <div className="page-wrap">
+          <Sidebar />
+          <main id="main" className="page">
+            {children}
+          </main>
+        </div>
+        <footer className="site-footer">
+          <p>
+            &copy; {new Date().getFullYear()} {author.name}. Layout adapted from{" "}
+            <a
+              href="https://github.com/academicpages/academicpages.github.io"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              AcademicPages
+            </a>
+            .
+          </p>
+        </footer>
       </body>
     </html>
-  )
+  );
 }
